@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ВЕКТОР — печать проектно-сметной документации в Иркутске</title>
+<meta name="description" content="Типография ВЕКТОР в Иркутске. Печать ПФД-файлов А4–А1, ч/б и цвет, переплёт на пластиковую пружину, фальцовка. Ул. Зверева, 9Б.">
+<style>
+  :root{
+    --bg:#0e1116; --bg-soft:#151a22; --card:#1b222c; --line:#2a3440;
+    --text:#e6edf3; --muted:#93a1b0; --accent:#3aa0ff; --accent-2:#00d0a0;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+  a{color:var(--accent);text-decoration:none}
+  .container{max-width:1120px;margin:0 auto;padding:0 20px}
+  section{padding:72px 0}
+  h2{font-size:clamp(22px,3vw,32px);margin-bottom:12px}
+  .lead{color:var(--muted);max-width:640px;margin-bottom:36px}
+
+  header{position:sticky;top:0;z-index:50;background:rgba(14,17,22,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+  .logo{font-weight:700;font-size:18px;letter-spacing:.5px}
+  .logo span{color:var(--accent)}
+  .nav-links{display:flex;gap:26px;font-size:15px}
+  .nav-links a{color:var(--muted)}
+  .nav-links a:hover{color:var(--text)}
+  .btn{display:inline-block;padding:12px 22px;border-radius:10px;font-weight:600;border:1px solid transparent;cursor:pointer;font-size:15px;transition:.2s}
+  .btn-primary{background:var(--accent);color:#04121f}
+  .btn-primary:hover{filter:brightness(1.1)}
+  .btn-ghost{border-color:var(--line);color:var(--text);background:transparent}
+  .btn-ghost:hover{border-color:var(--accent)}
+
+  .hero{padding:90px 0 70px;background:radial-gradient(900px 400px at 80% -10%,rgba(58,160,255,.16),transparent 60%),radial-gradient(700px 400px at 0% 20%,rgba(0,208,160,.10),transparent 60%)}
+  .hero h1{font-size:clamp(28px,4.4vw,48px);line-height:1.15;max-width:760px}
+  .hero h1 em{font-style:normal;color:var(--accent)}
+  .hero p{margin:20px 0 32px;color:var(--muted);max-width:600px;font-size:17px}
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+  .hero-stats{display:flex;gap:36px;margin-top:48px;flex-wrap:wrap}
+  .stat b{display:block;font-size:26px;color:var(--accent-2)}
+  .stat span{color:var(--muted);font-size:14px}
+
+  .grid{display:grid;gap:20px}
+  .grid-3{grid-template-columns:repeat(3,1fr)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px;overflow:hidden}
+  .card h3{font-size:18px;margin-bottom:8px}
+  .card p{color:var(--muted);font-size:15px}
+  .card-img{width:100%;height:150px;object-fit:cover;border-radius:10px;margin-bottom:16px;display:block;background:var(--bg-soft)}
+
+  .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
+  table{width:100%;border-collapse:collapse;min-width:560px}
+  th,td{padding:14px 18px;text-align:left;border-bottom:1px solid var(--line);font-size:15px}
+  th{background:var(--bg-soft);color:var(--muted);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.4px}
+  tr:last-child td{border-bottom:none}
+  td .price{color:var(--accent-2);font-weight:600;white-space:nowrap}
+
+  .calc{display:grid;grid-template-columns:1.2fr 1fr;gap:24px}
+  .field{margin-bottom:18px}
+  .field label{display:block;font-size:14px;color:var(--muted);margin-bottom:6px}
+  input,select{width:100%;padding:12px 14px;border-radius:10px;background:var(--bg-soft);border:1px solid var(--line);color:var(--text);font-size:15px;font-family:inherit}
+  input:focus,select:focus{outline:none;border-color:var(--accent)}
+  .calc-result{background:linear-gradient(160deg,var(--card),#10161e);border:1px solid var(--line);border-radius:14px;padding:26px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+  .calc-result .total{font-size:38px;font-weight:700;color:var(--accent-2)}
+  .calc-result small{color:var(--muted)}
+  .row-inline{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+
+  .cta{background:linear-gradient(160deg,#12212f,#0e1116);border:1px solid var(--line);border-radius:18px;padding:48px;text-align:center}
+  .cta h2{margin-bottom:12px}
+  .cta p{color:var(--muted);margin-bottom:28px}
+  .cta .btn-primary{font-size:18px;padding:16px 34px}
+
+  .map-wrap{margin-top:24px;border:1px solid var(--line);border-radius:16px;overflow:hidden;position:relative;display:block}
+  .map-wrap img{display:block;width:100%;height:auto}
+  .map-wrap .map-overlay{position:absolute;inset:0;display:flex;align-items:flex-end;background:linear-gradient(to top,rgba(14,17,22,.75),transparent 55%);padding:20px;transition:.2s}
+  .map-wrap:hover .map-overlay{background:linear-gradient(to top,rgba(14,17,22,.9),transparent 55%)}
+  .map-overlay .map-pin{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:15px;background:var(--accent);color:#04121f;padding:12px 20px;border-radius:10px}
+  .map-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:18px}
+
+  footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted);font-size:14px}
+  .foot-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .foot-grid h4{color:var(--text);margin-bottom:10px;font-size:15px}
+  .foot-bottom{margin-top:32px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:#6c7a89}
+
+  @media(max-width:860px){
+    .grid-3,.calc,.foot-grid,.row-inline{grid-template-columns:1fr}
+    .nav-links{display:none}
+    .hero-stats{gap:24px}
+    .cta{padding:32px 20px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <div class="logo">ВЕКТОР<span> · Иркутск</span></div>
+    <nav class="nav-links">
+      <a href="#services">Услуги</a>
+      <a href="#price">Прайс</a>
+      <a href="#calc">Калькулятор</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <a href="tel:+79500553332" class="btn btn-primary">+7 950 055-33-32</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <h1>Типография <em>ВЕКТОР</em> — печать проектно-сметной документации</h1>
+    <p>Печатаем ПФД-файлы в форматах от А4 до А1, чёрно-белая и цветная печать, переплёт на пластиковую пружину, фальцовка. Быстро и аккуратно в Иркутске.</p>
+    <div class="hero-actions">
+      <a href="tel:+79500553332" class="btn btn-primary">Позвонить</a>
+      <a href="#calc" class="btn btn-ghost">Рассчитать стоимость</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><b>А4–А1</b><span>все форматы печати</span></div>
+      <div class="stat"><b>ПФД</b><span>принимаем только PDF-файлы</span></div>
+      <div class="stat"><b>Пн–Пт</b><span>9:00–18:00</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="container">
+    <h2>Что мы печатаем</h2>
+    <p class="lead">Полный цикл обработки проектно-сметной документации — от ПФД-файла до готового переплетённого комплекта.</p>
+    <div class="grid grid-3">
+      <div class="card">
+        <img class="card-img" src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=600&q=70&auto=format&fit=crop" alt="Чертежи и схемы">
+        <h3>Чертежи и схемы</h3>
+        <p>Печать проектных чертежей в форматах А4–А1, точная передача линий и графики.</p>
+      </div>
+      <div class="card">
+        <img class="card-img" src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=600&q=70&auto=format&fit=crop" alt="Сметная документация">
+        <h3>Сметная документация</h3>
+        <p>Печать смет, ведомостей и расчётов с сохранением таблиц и форматирования.</p>
+      </div>
+      <div class="card">
+        <img class="card-img" src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=600&q=70&auto=format&fit=crop" alt="Переплёт на пружину">
+        <h3>Переплёт на пружину</h3>
+        <p>Мягкий переплёт на пластиковую пружину — удобно листать, комплекты держатся аккуратно.</p>
+      </div>
+      <div class="card">
+        <img class="card-img" src="https://images.unsplash.com/photo-1568667256549-094345857637?w=600&q=70&auto=format&fit=crop" alt="Крупноформатная печать">
+        <h3>Печать А2 и А1</h3>
+        <p>Печать крупных форматов А2 и А1, ч/б и цвет — по единой цене за лист.</p>
+      </div>
+      <div class="card">
+        <img class="card-img" src="https://images.unsplash.com/photo-1586075010923-2dd4570fb338?w=600&q=70&auto=format&fit=crop" alt="Фальцовка">
+        <h3>Фальцовка</h3>
+        <p>Складывание листов А2 и А1 до формата А4 для удобной подшивки в комплект.</p>
+      </div>
+      <div class="card">
+        <img class="card-img" src="https://images.unsplash.com/photo-1544396821-4dd40b938ad3?w=600&q=70&auto=format&fit=crop" alt="ПФД-файлы">
+        <h3>Приём ПФД-файлов</h3>
+        <p>Принимаем только ПФД-файлы (PDF) — точная печать без искажений.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="price">
+  <div class="container">
+    <h2>Прайс-лист</h2>
+    <p class="lead">Цены за лист. Форматы А2 и А1 — по одной цене независимо от ч/б или цветной печати.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Услуга</th><th>Формат</th><th>Цена</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Печать ч/б</td><td>А4</td><td class="price">7 ₽</td></tr>
+          <tr><td>Печать цветная</td><td>А4</td><td class="price">20 ₽</td></tr>
+          <tr><td>Печать ч/б</td><td>А3</td><td class="price">14 ₽</td></tr>
+          <tr><td>Печать цветная</td><td>А3</td><td class="price">40 ₽</td></tr>
+          <tr><td>Печать (ч/б и цвет — одна цена)</td><td>А2</td><td class="price">75 ₽</td></tr>
+          <tr><td>Печать (ч/б и цвет — одна цена)</td><td>А1</td><td class="price">150 ₽</td></tr>
+          <tr><td>Переплёт на пластиковую пружину</td><td>—</td><td class="price">от 150 ₽</td></tr>
+          <tr><td>Фальцовка А2 в А4</td><td>А2</td><td class="price">13,5 ₽</td></tr>
+          <tr><td>Фальцовка А1 в А4</td><td>А1</td><td class="price">27 ₽</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="calc">
+  <div class="container">
+    <h2>Калькулятор заказа</h2>
+    <p class="lead">Предварительный расчёт стоимости прямо на сайте. Итоговую цену уточним при приёме ПФД-файлов.</p>
+    <div class="calc">
+      <form class="card" onsubmit="return false;">
+        <div class="field">
+          <label for="format">Формат печати</label>
+          <select id="format">
+            <option value="7">А4</option>
+            <option value="14">А3</option>
+            <option value="75">А2 (ч/б и цвет)</option>
+            <option value="150">А1 (ч/б и цвет)</option>
+          </select>
+        </div>
+        <div class="row-inline">
+          <div class="field">
+            <label for="color">Тип печати</label>
+            <select id="color">
+              <option value="1">Ч/б</option>
+              <option value="2.85">Цветная</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="qty">Количество листов</label>
+            <input type="number" id="qty" min="1" value="10">
+          </div>
+        </div>
+        <div class="field">
+          <label><input type="checkbox" id="bind" style="width:auto"> Переплёт на пружину (от 150 ₽)</label>
+        </div>
+        <div class="field">
+          <label for="fold">Фальцовка</label>
+          <select id="fold">
+            <option value="0">Без фальцовки</option>
+            <option value="13.5">А2 → А4 (13,5 ₽/лист)</option>
+            <option value="27">А1 → А4 (27 ₽/лист)</option>
+          </select>
+        </div>
+        <small style="color:var(--muted)">Расчёт ориентировочный. Для А2/А1 тип печати на цену не влияет.</small>
+      </form>
+      <div class="calc-result">
+        <small>Предварительная стоимость</small>
+        <div class="total" id="total">0 ₽</div>
+        <small id="detail">Выберите параметры</small>
+        <a href="tel:+79500553332" class="btn btn-primary" style="margin-top:16px">Уточнить по телефону</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="cta">
+      <h2>Готовы принять заказ</h2>
+      <p>Пришлите ПФД-файл на почту или приезжайте — примем файлы и рассчитаем точную стоимость.</p>
+      <a href="tel:+79500553332" class="btn btn-primary">+7 950 055-33-32</a>
+    </div>
+  </div>
+</section>
+
+<section id="contacts">
+  <div class="container">
+    <h2>Контакты</h2>
+    <div class="grid grid-3" style="margin-bottom:20px">
+      <div class="card"><h3>📍 Адрес</h3><p>г. Иркутск, ул. Зверева, 9Б</p></div>
+      <div class="card"><h3>📞 Телефон</h3><p><a href="tel:+79500553332">+7 950 055-33-32</a></p></div>
+      <div class="card"><h3>✉️ Почта</h3><p><a href="mailto:38vector@mail.ru">38vector@mail.ru</a></p></div>
+      <div class="card"><h3>🕒 Режим работы</h3><p>Пн–Пт: 9:00–18:00<br>Сб, Вс: выходные</p></div>
+      <div class="card"><h3>📄 Формат файлов</h3><p>Принимаем только ПФД-файлы (PDF)</p></div>
+      <div class="card"><h3>📚 Переплёт</h3><p>Мягкий переплёт на пластиковую пружину — от 150 ₽</p></div>
+    </div>
+
+    <a class="map-wrap" href="https://yandex.ru/maps/?text=Иркутск, улица Зверева, 9Б" target="_blank" rel="noopener noreferrer" aria-label="Открыть адрес на Яндекс.Картах">
+      <img src="https://static-maps.yandex.ru/1.x/?ll=104.290900,52.275600&z=16&size=650,320&l=map&pt=104.290900,52.275600,pm2blm" alt="Карта: г. Иркутск, ул. Зверева, 9Б" loading="lazy" width="650" height="320">
+      <span class="map-overlay"><span class="map-pin">🗺️ Открыть на Яндекс.Картах</span></span>
+    </a>
+
+    <div class="map-actions">
+      <a class="btn btn-primary" href="https://yandex.ru/maps/?text=Иркутск, улица Зверева, 9Б" target="_blank" rel="noopener noreferrer">Открыть в Яндекс.Картах</a>
+      <a class="btn btn-ghost" href="https://yandex.ru/maps/?rtext=~Иркутск, улица Зверева, 9Б&rtt=auto" target="_blank" rel="noopener noreferrer">Проложить маршрут</a>
+      <a class="btn btn-ghost" href="mailto:38vector@mail.ru">Написать на почту</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div><h4>ВЕКТОР</h4><p>Типография в Иркутске. Печать проектно-сметной документации из ПФД-файлов.</p></div>
+      <div><h4>Контакты</h4><p>г. Иркутск, ул. Зверева, 9Б<br><a href="tel:+79500553332">+7 950 055-33-32</a><br><a href="mailto:38vector@mail.ru">38vector@mail.ru</a></p></div>
+      <div><h4>Режим работы</h4><p>Пн–Пт: 9:00–18:00<br>Сб, Вс: выходные</p></div>
+    </div>
+    <div class="foot-bottom">© 2026 Типография ВЕКТОР. Все права защищены. Информация на сайте не является публичной офертой.</div>
+  </div>
+</footer>
+
+<script>
+const formatEl = document.getElementById('format');
+const colorEl  = document.getElementById('color');
+const qtyEl    = document.getElementById('qty');
+const bindEl   = document.getElementById('bind');
+const foldEl   = document.getElementById('fold');
+const totalEl  = document.getElementById('total');
+const detailEl = document.getElementById('detail');
+
+function calc(){
+  const base  = parseFloat(formatEl.value);
+  const isBig = (base === 75 || base === 150);
+  const mult  = isBig ? 1 : parseFloat(colorEl.value);
+  const qty   = Math.max(1, parseInt(qtyEl.value) || 0);
+  const bind  = bindEl.checked ? 150 : 0;
+  const fold  = parseFloat(foldEl.value) * qty;
+
+  const print = base * mult * qty;
+  const sum   = print + bind + fold;
+
+  totalEl.textContent = sum.toLocaleString('ru-RU', {maximumFractionDigits:0}) + ' ₽';
+  detailEl.textContent = 'Печать: ' + Math.round(print) + ' ₽' +
+    (bind ? ' · переплёт: 150 ₽' : '') +
+    (fold ? ' · фальцовка: ' + Math.round(fold) + ' ₽' : '');
+}
+[formatEl,colorEl,qtyEl,bindEl,foldEl].forEach(el=>el.addEventListener('input',calc));
+calc();
+</script>
+
+</body>
+</html>
